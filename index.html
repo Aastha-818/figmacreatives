@@ -181,6 +181,9 @@ footer a:hover{color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}.track{animation:none}.nav a.go i{animation:none}html{scroll-behavior:auto}}
 </style>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to the form</a>
@@ -311,7 +314,7 @@ footer a:hover{color:var(--ink)}
   f.addEventListener('submit', function(ev){
     ev.preventDefault(); if(!f.checkValidity()){ f.reportValidity(); return; }
     var fd = new FormData(f); if(fd.get('_gotcha')) return;
-    function ok(){ f.classList.add('ok'); if(window.fbq) fbq('track','Lead'); }
+    function ok(){ f.classList.add('ok'); if(window.fbq) fbq('track','Lead'); if(window.va) window.va('event',{name:'Lead', data:{form: f.classList.contains('hform') ? 'hero' : 'bottom'}}); }
     function mail(){ location.href='mailto:'+TO+'?subject='+encodeURIComponent('Brief from '+fd.get('email'))+'&body='+encodeURIComponent(fd.get('brief')+'\n\nReply to: '+fd.get('email')); ok(); }
     fd.append('source', new URLSearchParams(location.search).get('utm_source') || document.referrer || 'direct');
     fd.append('page', location.pathname + (f.classList.contains('hform') ? '#hero' : '#start'));
