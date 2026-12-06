@@ -141,7 +141,10 @@ input,textarea{font:inherit;color:inherit}
 @media (max-width:860px){.work{padding-bottom:88px}.rowl{grid-template-columns:28px 1fr 24px;gap:12px}.rowl .w{grid-column:2;margin-top:-6px}.rowl .r{grid-column:2;text-align:left;color:var(--ink-2)}.rowl .r small{display:inline;margin-left:6px}.rowl .a{grid-row:1}}
 
 /* hero form — the offer, above the fold */
-.hform{margin:36px auto 0;max-width:640px;display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;text-align:left}
+.ctarow{margin:34px auto 0;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn-cal{font-size:17px;padding:17px 30px}
+.orx{font-size:14px;color:var(--mut, #6b6b6b);letter-spacing:.01em}
+.hform{margin:18px auto 0;max-width:640px;display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;text-align:left}
 .hform input{width:100%;background:#fff;border:1px solid var(--line);border-radius:999px;padding:15px 20px;font-size:16px;outline:none;transition:border-color .3s}
 .hform input:focus{border-color:var(--ink)}
 .hform .btn{justify-content:center;white-space:nowrap}
@@ -202,7 +205,11 @@ footer a:hover{color:var(--ink)}
   <h1 class="r d1" style="margin-top:22px">
     A <span class="chip c1"><span class="av">AS</span><span>designer</span></span>, a <span class="chip c2"><span class="av">SP</span><span>developer</span></span> and a <span class="chip c3"><span class="av">+4</span><span>team</span></span> that ships. Hire us as your whole tech.
   </h1>
-  <p class="r d2">Got an idea but no tech team? Send it in two lines. Within 48 hours you get a <b>free MVP plan</b> — screens, tech, timeline and a <b>fixed price</b>. No call needed.</p>
+  <p class="r d2">Got an idea but no tech team? Book a free 30-minute call — tell us what you need, we'll tell you what it costs. No deck, no sales pitch.</p>
+  <div class="ctarow r d3">
+    <a class="btn btn-cal" id="calTop" href="https://calendly.com/sahuaastha818/30min" target="_blank" rel="noopener">Book a free 30-min call <span aria-hidden="true">&rarr;</span></a>
+    <span class="orx">or send your idea and get a free MVP plan in 48 hours</span>
+  </div>
   <form class="hform leadform r d3" novalidate>
     <input name="email" type="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
     <input name="brief" type="text" placeholder="Your idea, in one line" required aria-label="Your idea">
@@ -210,7 +217,7 @@ footer a:hover{color:var(--ink)}
     <button class="btn" type="submit">Get my free plan <span aria-hidden="true">→</span></button>
     <div class="done"><b>Got it.</b> Your MVP plan lands in your inbox within 48 hours.</div>
   </form>
-  <p class="hnote r d3">Free · no call · Aastha designs it, Suyog's team builds it · <a class="lnk" href="#work">See the work</a></p>
+  <p class="hnote r d3">Free · 30 minutes · Aastha designs it, Suyog's team builds it · <a class="lnk" href="#work">See the work</a></p>
 </section>
 
 <!-- the shelf: products we've designed or built, drifting past -->
@@ -310,6 +317,12 @@ footer a:hover{color:var(--ink)}
   tick(); setInterval(tick,30000);
   var nav=document.querySelector('.nav'); function sc(){ nav.classList.toggle('away', scrollY>160); } sc(); addEventListener('scroll',sc,{passive:true});
 
+  document.querySelectorAll('a[href*="calendly.com"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.fbq) fbq('track','Schedule');
+      if(window.va) window.va('event',{name:'BookCall', data:{where: a.id || 'link'}});
+    });
+  });
   document.querySelectorAll('.leadform').forEach(function(f){
   f.addEventListener('submit', function(ev){
     ev.preventDefault(); if(!f.checkValidity()){ f.reportValidity(); return; }
